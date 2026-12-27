@@ -55,7 +55,7 @@ n_claims: 8
 
 ## Summary
 
-Prunes spectra from a GNPS molecular networking job by removing MS/MS features connected via cosine-similarity edges (cosine > 0.7, delta parent mass ±0.02 Da) to spectra found in the control group, retaining the group-specific (SPF-only) consensus spectra for downstream microbeMASST batch searching.
+Prunes spectra from a GNPS molecular networking job by removing MS/MS features connected via cosine-similarity edges (cosine > 0.7, delta parent mass ±0.02 Da) to spectra found in the control group, retaining the SPF-present consensus spectra that have no such edge for downstream microbeMASST batch searching.
 
 ## When to use
 
@@ -75,12 +75,12 @@ Use when you have a deposited GNPS molecular networking job (.mgf spectra plus e
 
 ## Outputs
 
-- Filtered .mgf file containing exactly the condition-specific spectra (10,047 SPF-unique spectra)
+- Filtered .mgf file of the SPF-present spectra that have no such edge (the article reports 10,047 SPF-unique spectra for its data)
 - Set of scans retained for microbeMASST batch search input
 
 ## How to apply
 
-Download the spectra (.mgf) and molecular networking edges files from the deposited GNPS job (e.g. 893fd89b52dc4c07a292485404f97723) and parse the metadata to assign each scan to an animal group (SPF vs GF). Using the edge table, remove any SPF spectra that share a molecular networking edge with a GF-only spectrum, where the edge is defined by cosine similarity > 0.7 and delta parent ion mass within ±0.02 Da. The rationale is that such connected spectra are likely shared microbial/chemical features whose parent ion or adducts differ only slightly, so deleting them isolates condition-specific metabolite signals. Retain the remaining SPF-present spectra and write them into a single .mgf file ready as microbeMASST batch input (generated via MZmine or the GNPS molecular networking workflow).
+Download the spectra (.mgf) and molecular networking edges files from the deposited GNPS job (e.g. 893fd89b52dc4c07a292485404f97723) and parse the metadata to assign each scan to an animal group (SPF vs GF). Using the edge table, remove any SPF spectra that share a molecular networking edge with a spectrum present in GF animals, where the edge is defined by cosine similarity > 0.7 and delta parent ion mass within ±0.02 Da. The rationale is that such connected spectra are likely shared features whose parent ion differs only slightly. Deleting them does not prove that the others are specific to SPF animals: check in the feature table that they are absent from GF animals. Retain the remaining SPF-present spectra and write them into a single .mgf file ready as microbeMASST batch input (generated via MZmine or the GNPS molecular networking workflow).
 
 ## Related tools
 
@@ -96,9 +96,9 @@ python filter_spf_spectra.py --edges edges.tsv --metadata metadata.tsv --cosine 
 
 ## Evaluation signals
 
-- Output .mgf contains exactly 10,047 spectra, matching the filtered input set used for microbeMASST in the paper
-- Every retained spectrum has no edge in the edge table with cosine > 0.7 and delta parent ion mass ±0.02 Da to a GF-only spectrum
-- All removed spectra are confirmable in the edge table as connected to GF spectra
+- The article searched 10,047 spectra; its Methods give the same number before the edge filter, so matching it does not show that the filter ran
+- Every retained spectrum has no edge in the edge table with cosine > 0.7 and delta parent ion mass ±0.02 Da to a spectrum present in GF animals
+- All SPF-present spectra that were removed are confirmable in the edge table as connected to GF spectra
 - Retention set corresponds to spectra explicitly annotated as present in SPF animals
 
 ## Limitations
@@ -106,7 +106,7 @@ python filter_spf_spectra.py --edges edges.tsv --metadata metadata.tsv --cosine 
 - Thresholds are study-specific: cosine > 0.7 and delta m/z ±0.02 Da; other jobs may need different cutoffs
 - Requires group metadata (SPF vs GF) at the scan level; without it, no pruning is possible
 - Relies on the deposited GNPS job outputs being available and consistent in format
-- Only removes spectra connected to the control group; unconnected spectra present in both groups are retained
+- Only removes spectra connected to the control group. A spectrum present in both groups and without such an edge would stay: check group presence in the feature table too before calling a spectrum SPF-only
 
 ## Evidence
 

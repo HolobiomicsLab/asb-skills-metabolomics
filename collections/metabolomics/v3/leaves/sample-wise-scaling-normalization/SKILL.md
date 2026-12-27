@@ -111,7 +111,7 @@ NormScaling(imp$featuredata, method="median", saveoutput=TRUE, outputname="media
 
 - The ref method requires a reference vector (refvec); calling method='ref' without one is invalid.
 - Scaling normalization is one of several options; the package exists because the best method depends on the dataset and research question, so comparative evaluation against other NormalizeMets methods is advised.
-- Missing values must be handled first (e.g. MissingValues with method='knn', feature.cutoff=0.8, sample.cutoff=0.8, k=10); features/samples below the cutoffs should be removed.
+- Missing values must be handled first (e.g. MissingValues with method='knn', feature.cutoff=0.8, sample.cutoff=0.8, k=10); a feature missing in 80% or more of the samples is removed, then a sample whose missing values, counted among the features kept, number at least 80% of the original count of features.
 
 ## Evidence
 

@@ -46,7 +46,7 @@ n_claims: 6
 
 ## Summary
 
-Detects and imputes missing metabolite peak intensities in a NormalizeMets 'featuredata' matrix (metabolites in columns, samples in rows) using the MissingValues() function with feature/sample 80% completeness cutoffs and KNN (k=10) or simple replacement, so the matrix is complete before log-transformation and normalization.
+Detects and imputes missing metabolite peak intensities in a NormalizeMets 'featuredata' matrix (metabolites in columns, samples in rows) using the MissingValues() function, which drops features missing in 80% or more of the samples, then samples that miss too many of the features kept, and fills the remaining gaps by KNN (k=10) or simple replacement, so the matrix is complete before log-transformation and normalization.
 
 ## When to use
 
@@ -70,7 +70,7 @@ Use when a metabolomics featuredata matrix (metabolite peak intensities/concentr
 
 ## How to apply
 
-In R (version 3.4.3 or higher), load NormalizeMets and assemble its three-part input: featuredata (metabolites in columns, samples in rows), sampledata, and metabolitedata (a dataframe of metabolite-specific annotations such as internal/external standards, with metabolite names as row names). Call MissingValues(featuredata, sampledata, as.dataframe(metabolitedata), ...) with the default feature.cutoff = 0.8 and sample.cutoff = 0.8, which filter metabolites and samples exceeding the missingness thresholds, and choose method = 'knn' (default k = 10) for similarity-based imputation or method = 'replace' for simple replacement depending on the nature of the missing data. This step precedes LogTransform(featuredata, base = exp(1), zerotona = TRUE), which itself converts residual zeros to missing values before taking logs, so a complete matrix is required for meaningful downstream normalization (NormQcmets, NormQcsamples, NormScaling, NormCombined).
+In R (version 3.4.3 or higher), load NormalizeMets and assemble its three-part input: featuredata (metabolites in columns, samples in rows), sampledata, and metabolitedata (a dataframe of metabolite-specific annotations such as internal/external standards, with metabolite names as row names). Call MissingValues(featuredata, sampledata, as.dataframe(metabolitedata), ...) with the default feature.cutoff = 0.8 and sample.cutoff = 0.8, which drop a metabolite missing in 80% or more of the samples, then a sample whose missing values, counted among the metabolites kept, number at least 80% of the original count of metabolites, and choose method = 'knn' (default k = 10) for similarity-based imputation or method = 'replace' for simple replacement depending on the nature of the missing data. This step precedes LogTransform(featuredata, base = exp(1), zerotona = TRUE), which itself converts residual zeros to missing values before taking logs, so a complete matrix is required for meaningful downstream normalization (NormQcmets, NormQcsamples, NormScaling, NormCombined).
 
 ## Related tools
 
@@ -85,7 +85,7 @@ imputed <- MissingValues(featuredata, sampledata, as.dataframe(metabolitedata), 
 
 ## Evaluation signals
 
-- After MissingValues(), the returned featuredata matrix contains no NA entries (given method='knn' imputation) and retains only metabolites and samples meeting the 0.8 completeness cutoffs.
+- After MissingValues(), the returned featuredata matrix contains no NA entries (given method='knn' imputation) and retains only metabolites that were missing in less than 80% of the samples. The missing values of a retained sample, counted among the metabolites kept, numbered less than 80% of the original count of metabolites.
 - Row names of the imputed matrix remain the unique sample names of the original featuredata and match sampledata row names.
 - Column count reflects removal of metabolites failing feature.cutoff = 0.8; row count reflects removal of samples failing sample.cutoff = 0.8.
 - A subsequent LogTransform(zerotona = TRUE) call yields finite log-transformed values across the imputed matrix with no errors from residual NAs.

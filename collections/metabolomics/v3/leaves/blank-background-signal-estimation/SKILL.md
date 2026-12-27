@@ -82,7 +82,7 @@ Use when targeted LC-MS metabolomics peak-integrated tables (with aliquot, compo
 
 ## How to apply
 
-Load the tab-delimited peak-integrated table with mzQuality's `readData`, which verifies mandatory columns (aliquot, compound, area, type, injection_time, batch), then build the SummarizedExperiment with `buildExperiment` and run `doAnalysis`, whose third step 'Calculate the percentage of background signal compared to the study samples' computes the per-compound e-score from blank samples versus study samples. Treat NA values as absent data points that are excluded from calculations, and treat compounds not detected in LQC or SQC samples as not present and not reported. Classify compounds using the e-score threshold: values not exceeding 40% are acceptable background; e-score > 40% together with RSDQC > 30% places a compound in the 'Low Signal to Noise' category flagged for removal. The background metric feeds the `use` column in `rowData` that marks compounds reliable for reporting, and can be inspected alongside RSDQC in the High Confidence / Caution / Low SNR tabs of the report.
+Load the tab-delimited peak-integrated table with mzQuality's `readData`, which verifies mandatory columns (aliquot, compound, area, type, injection_time, batch), then build the SummarizedExperiment with `buildExperiment` and run `doAnalysis`, whose third step 'Calculate the percentage of background signal compared to the study samples' computes the per-compound e-score from blank samples versus study samples. Treat NA values as absent data points that are excluded from calculations, and treat compounds not detected in LQC or SQC samples as not present and not reported. Classify compounds using the thresholds, which users can change. By default, values not exceeding 40% are acceptable background; e-score > 40% or RSDQC > 30%, either one, places a compound in the 'Low Signal to Noise' category flagged for removal. The background metric feeds the `use` column in `rowData` that marks compounds reliable for reporting, and can be inspected alongside RSDQC in the High Confidence / Caution / Low SNR tabs of the report.
 
 ## Related tools
 
@@ -97,11 +97,11 @@ exp <- buildExperiment(readData(path)); exp <- doAnalysis(exp); exp <- exp[rowDa
 
 ## Evaluation signals
 
-- Every reported compound satisfies the threshold invariant: e-score ≤ 40% OR (e-score > 40% only when categorized as Low Signal to Noise and RSDQC > 30%).
-- Each compound appears in exactly one of the three quality tabs (High confidence with RSDqc < 15%, With Caution with 15–30%, Low Signal to Noise with background > 40% or RSDqc > 30%).
+- With the default thresholds, every reported compound with e-score > 40% or RSDQC > 30% is in the Low Signal to Noise category.
+- Reported compounds are listed in three quality tabs: High confidence with RSDqc < 15%, With Caution with 15–30%, Low Signal to Noise with background > 40% or RSDqc > 30%. A compound with a background above 40% and a low RSDqc fits two of them; the article does not say whether it is listed in both.
 - Compounds not detected in LQC or SQC samples are absent from the output, consistent with mzQuality treating them as not present.
 - NA entries in the input table contribute no background datapoint (treated as absent, not as zero signal).
-- The computed e-score values match the background-signal assay written to rowData after doAnalysis, and createReports' Low SNR tab lists exactly the compounds exceeding the background or RSDQC thresholds.
+- The computed e-score values match the background-signal assay written to rowData after doAnalysis, and createReports' Low SNR tab lists the reported compounds exceeding the background or RSDQC thresholds.
 
 ## Limitations
 

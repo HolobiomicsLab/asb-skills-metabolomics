@@ -75,7 +75,7 @@ Use when processing nontargeted LC-MS data (mzML or Bruker .d) where many featur
 
 ## How to apply
 
-After running MassCube's untargeted_metabolomics_workflow (feature detection, gap filling, chromatographic alignment) and reloading the versioned .mcraw cache from the project tmp directory, apply the aligned feature grouping module, first grouping isotope features within each aligned feature group. Then annotate ISFs using two criteria: the candidate fragment's m/z must be present in the parent ion's MS/MS spectrum, and the scan-to-scan Pearson correlation between the fragment's and parent's peak shapes must exceed r > 0.7. Finally annotate adducts among the remaining grouped features to complete adduct grouping including in-source fragments. Export the grouped feature table (single-file output; set Params.output_peak_shape = True only if full chromatographic traces are needed) and record ISF/adduct tallies.
+After running MassCube's untargeted_metabolomics_workflow (feature detection, gap filling, chromatographic alignment) and reloading the versioned .mcraw cache from the project tmp directory, apply the aligned feature grouping module, first grouping isotope features within each aligned feature group. Then annotate ISFs using two criteria: the candidate fragment's m/z must be present in the parent ion's MS/MS spectrum, and the scan-to-scan Pearson correlation between the fragment's and parent's peak shapes must exceed r > 0.7 (with fewer than 5 scans in common, the retention times must agree within 0.05 min instead). Finally annotate adducts among the remaining grouped features: the m/z difference of a pair must agree with the value defined for these adducts, and the pair must pass the same correlation test (r > 0.7, or retention times within 0.05 min with fewer than 5 scans in common). Export the grouped feature table (single-file output; set Params.output_peak_shape = True only if full chromatographic traces are needed) and record ISF/adduct tallies.
 
 ## Related tools
 
@@ -91,7 +91,7 @@ from masscube import read_raw_file_to_obj; data = read_raw_file_to_obj('sample.d
 ## Evaluation signals
 
 - Applied to the Metabolome Atlas of the Aging Mouse Brain dataset, the run reproduces the reported 2604 ISFs and 6055 alternative adducts in the exported feature_grouping_results.csv
-- Every annotated ISF satisfies both criteria: fragment m/z present in the parent's MS/MS spectrum and scan-to-scan Pearson correlation of peak shapes r > 0.7
+- Every annotated ISF satisfies both criteria: fragment m/z present in the parent's MS/MS spectrum and scan-to-scan Pearson correlation of peak shapes r > 0.7. With fewer than 5 scans in common, retention times within 0.05 min replace the correlation, and the m/z must still be in that spectrum.
 - Isotope features are grouped within each aligned feature group before ISF/adduct annotation is attempted
 - Single-file TXT output retains the peak_shape column; full traces appear only when Params.output_peak_shape = True
 - Validation on D5-glutamine, D5-glutamic acid and endogenous metabolites: ISFs correctly annotated as in the published mouse-brain run

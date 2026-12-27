@@ -97,7 +97,7 @@ In M2S Step 1 ('Match All Variables Within Thresholds'), pair every reference fe
 ## Evaluation signals
 
 - For Dataset 1 (MESA vs Rotterdam, ESI+) with RT ±1 min and MZ ±0.025 Da plus FI threshold, Step 1 must reproduce 5426 candidate matches before uniqueness resolution
-- After Step 2, uniquely matched features should approach the published figure (4953 uniquely matched on Dataset 1), indicating tolerances were neither too loose nor too tight
+- After Step 2, uniquely matched features should approach the published figure (5365 on Dataset 1; 4953 remain once Step 3 has removed poor matches), indicating tolerances were neither too loose nor too tight
 - Of 604 manually annotated matches, ≥96.8% (585) should be correct — excess annotation errors suggest tolerances admit spurious pairs
 - No residual cluster of multiple matches differing mainly in FI (possible column bleeding) should survive after tightening the FI upper threshold
 - Analogous Stage-1 candidate counts for Dataset 2 and the simulated Dataset 3 should be reproducible within the SI-recorded ranges

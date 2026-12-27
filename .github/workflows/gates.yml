@@ -29,7 +29,7 @@ jobs:
             # maintainers regenerate its receipt or the caller gains a per-row strict flag.
     # Pin the tooling commit whose gate wrote the v3 receipt (v3.0.1 carries the T2 remap, so the strict EDAM gate holds).
     # Bump this full commit SHA deliberately when adopting newer gate tooling.
-    uses: HolobiomicsLab/asb-skill-collections/.github/workflows/domain-gates.yml@16a23fb09bccf1dd5ed214debd0a367216756be2
+    uses: HolobiomicsLab/asb-skill-collections/.github/workflows/domain-gates.yml@9cf64c0f2837791c4e54180f73f4219d1269ada5
     with:
       domain: ${{ matrix.collection.domain }}
       collection_path: ${{ matrix.collection.collection_path }}

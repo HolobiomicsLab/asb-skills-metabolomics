@@ -78,12 +78,12 @@ Use when input data are MS/MS spectra in .mgf format (e.g., from MZmine feature-
 
 ## Outputs
 
-- filtered .mgf file containing only the retained spectra (e.g., exactly 10,047 SPF-unique consensus spectra in the GF/SPF workflow)
+- filtered .mgf file containing only the retained spectra (the article reports 10,047 SPF-unique consensus spectra for its GF/SPF data)
 - intermediate in-memory list of parsed spectrum records for downstream subsetting
 
 ## How to apply
 
-Parse the .mgf file record-by-record, keyed on the 'BEGIN IONS'/'END IONS' block boundaries, carrying the PEPMASS, RTINSECONDS, and SCANS fields that MZmine writes. Use the SCANS identifiers to join each spectrum to its molecular-networking metadata and edge table, which is how GF-vs-SPF presence is determined. Apply filtering logic (e.g., retain spectra present in SPF animals and drop any spectrum whose edges connect to GF-only spectra with cosine > 0.7 and delta parent mass within ±0.02 Da) on the parsed records, then write the surviving spectra to a new .mgf preserving the original peak list format. The README notes that the microbeMASST batch script expects either such a single .mgf file generated via MZmine from the GNPS molecular networking workflow or a list of USIs in a .csv/.tsv file, and requires Python 3.10.
+Parse the .mgf file record-by-record, keyed on the 'BEGIN IONS'/'END IONS' block boundaries, carrying the PEPMASS, RTINSECONDS, and SCANS fields that MZmine writes. Use the SCANS identifiers to join each spectrum to its molecular-networking metadata and edge table, which is how GF-vs-SPF presence is determined. Apply filtering logic (e.g., retain spectra present in SPF animals and drop any spectrum whose edges connect to spectra present in GF animals with cosine > 0.7 and delta parent mass within ±0.02 Da) on the parsed records, then write the surviving spectra to a new .mgf preserving the original peak list format. The README notes that the microbeMASST batch script expects either such a single .mgf file generated via MZmine from the GNPS molecular networking workflow or a list of USIs in a .csv/.tsv file, and requires Python 3.10.
 
 ## Related tools
 
@@ -99,9 +99,9 @@ python jobs.py  # with ("input_directory/input_file", "output_directory/output_p
 
 ## Evaluation signals
 
-- The filtered .mgf file contains exactly the expected number of spectra (e.g., 10,047 for the GF/SPF microbeMASST workflow).
+- The number of spectra is consistent with the study (10,047 for its GF/SPF data; the article gives the same number before and after the edge filter, so check the edges too).
 - Every retained record still carries valid PEPMASS, RTINSECONDS, and SCANS metadata so the Fast Search API and molecular networking joins stay intact.
-- No retained spectrum has an edge with cosine > 0.7 and delta parent mass within ±0.02 Da to a GF-only spectrum, matching the paper's removal rule.
+- No retained spectrum has an edge with cosine > 0.7 and delta parent mass within ±0.02 Da to a spectrum present in GF animals, matching the paper's removal rule.
 - Re-parsing the output .mgf yields the same scan set and peak lists as the input (lossless round-trip apart from the filtered-out records).
 
 ## Limitations
