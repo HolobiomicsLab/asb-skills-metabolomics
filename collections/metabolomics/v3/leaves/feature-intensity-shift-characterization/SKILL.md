@@ -82,7 +82,7 @@ Use when preparing independently peak-picked XCMS feature tables from two LC-MS 
 
 ## How to apply
 
-Load the QC'd feature tables (already passed the QC dilution series R2 ≥ 0.7 filter and retention-time trimming, e.g. features eluting after 12 min retained for Dataset 1, or 0.45–9.5 min for Dataset 2). For each dataset, compute per-feature medians of RT, MZ, and log10(FI) across all samples; this median-based characterization makes each feature a single point in RT–MZ–FI space. These median RT/MZ/FI triples become the coordinates on which the M2S Step 1 all-possible-matches candidate matching is performed using user-defined thresholds (e.g. RT ±1 min, MZ ±0.025 Da, plus an FI threshold for Dataset 1). A tighter upper threshold on the FI domain can subsequently remove clusters of features exhibiting column-bleeding-like behavior. The decision on whether to invoke the optional Step 3 poor-match deletion rests with the analyst, guided by visual inspection of distance plots from the initial matching.
+Load the QC'd feature tables (already passed the QC dilution series R2 ≥ 0.7 filter and retention-time trimming, e.g. only features eluting before 12 min retained for Dataset 1, or 0.45–9.5 min for Dataset 2). For each dataset, compute per-feature medians of RT, MZ, and log10(FI) across all samples; this median-based characterization makes each feature a single point in RT–MZ–FI space. These median RT/MZ/FI triples become the coordinates on which the M2S Step 1 all-possible-matches candidate matching is performed using user-defined thresholds (e.g. RT ±1 min, MZ ±0.025 Da, plus an FI threshold for Dataset 1). A tighter upper threshold on the FI domain can subsequently remove clusters of features exhibiting column-bleeding-like behavior. The decision on whether to invoke the optional Step 3 poor-match deletion rests with the analyst, guided by visual inspection of distance plots from the initial matching.
 
 ## Related tools
 
@@ -100,7 +100,7 @@ matlab -r "addpath('M2S'); % load QC'd feature tables; medRT = median(RT,2); med
 
 - Step 1 candidate match count for Dataset 1 (MESA vs Rotterdam, ESI+) should equal 5426 before uniqueness resolution; comparable Stage-1 counts are recorded for the ESI− (Dataset 2) and simulated (Dataset 3) examples
 - Dataset 1 after QC should contain 10427 MESA features and 14097 Rotterdam features; Dataset 2 should contain 6793 MESA and 6315 Rotterdam features
-- After Step 2 unique correspondence, Dataset 1 should yield 4953 uniquely matched features, with 585 (96.8%) of 604 manually annotated features correct
+- After Step 2 unique correspondence, Dataset 1 should yield 5365 uniquely matched features. Step 3 removes 412 poor matches and leaves 4953, with 585 of the 604 manually annotated features correct (the article prints 96.8%)
 - Per-feature medians should be reproducible: re-running the characterization on the same QC'd table must return identical RT/MZ/log10(FI) values, and features failing the dilution-series R2 < 0.7 threshold must be absent
 
 ## Limitations

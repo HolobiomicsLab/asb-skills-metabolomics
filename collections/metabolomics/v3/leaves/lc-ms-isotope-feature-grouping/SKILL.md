@@ -16,7 +16,8 @@ edam_topics:
 tools:
 - name: MassCube
   role: Python package whose peak grouping module performs isotope grouping, ISF annotation
-    via MS/MS-presence and scan-to-scan Pearson correlation (r > 0.7), and adduct
+    via MS/MS-presence and scan-to-scan Pearson correlation (r > 0.7, or retention
+    times within 0.05 min with fewer than 5 scans in common), and adduct
     annotation on aligned features
   repo: https://github.com/huaxuyu/masscube
 - name: Python
@@ -79,11 +80,11 @@ Use when raw LC-MS data (mzML or Bruker .d) has been feature-detected and aligne
 
 ## How to apply
 
-After running MassCube's untargeted_metabolomics_workflow (feature detection, gap filling, and alignment, reloading from the versioned .mcraw cache under the project tmp directory), call the peak grouping module on aligned feature groups. First group isotope features within each aligned feature group, then annotate in-source fragments using two criteria: the candidate fragment's m/z must be present in the parent ion's MS/MS spectrum, and the scan-to-scan Pearson correlation between fragment and parent peak shapes must exceed r > 0.7. Finally annotate adducts among the remaining grouped features to complete adduct grouping including ISFs. The rationale is that XCMS, MS-DIAL, MZmine, El-MAVEN, OpenMS, and TidyMass do not directly annotate ISFs and often report many false-positive features; MassCube's two-criteria ISF check correctly annotated D5-glutamine, D5-glutamic acid, and endogenous metabolites.
+After running MassCube's untargeted_metabolomics_workflow (feature detection, gap filling, and alignment, reloading from the versioned .mcraw cache under the project tmp directory), call the peak grouping module on aligned feature groups. First group isotope features within each aligned feature group, then annotate in-source fragments using two criteria: the candidate fragment's m/z must be present in the parent ion's MS/MS spectrum, and the scan-to-scan Pearson correlation between fragment and parent peak shapes must exceed r > 0.7 (with fewer than 5 scans in common, the retention times must agree within 0.05 min instead). Finally annotate adducts among the remaining grouped features: the m/z difference of a pair must agree with the defined value, with the same correlation test. Isotopes are found by m/z difference and retention time, not by these fragment criteria. The rationale is that XCMS, MS-DIAL, MZmine, El-MAVEN, OpenMS, and TidyMass do not directly annotate ISFs and often report many false-positive features; MassCube's two-criteria ISF check correctly annotated D5-glutamine, D5-glutamic acid, and endogenous metabolites.
 
 ## Related tools
 
-- **MassCube** (Python package whose peak grouping module performs isotope grouping, ISF annotation via MS/MS-presence and scan-to-scan Pearson correlation (r > 0.7), and adduct annotation on aligned features) — https://github.com/huaxuyu/masscube
+- **MassCube** (Python package whose peak grouping module performs isotope grouping, ISF annotation via MS/MS-presence and scan-to-scan Pearson correlation (r > 0.7, or retention times within 0.05 min with fewer than 5 scans in common), and adduct annotation on aligned features) — https://github.com/huaxuyu/masscube
 - **Python** (Runtime language in which MassCube is installed (pip install masscube) and the grouping workflow is invoked) — https://github.com/huaxuyu/masscube/
 
 ## Examples
@@ -95,7 +96,7 @@ from masscube import read_raw_file_to_obj; data = read_raw_file_to_obj("sample.d
 ## Evaluation signals
 
 - On the Metabolome Atlas of the Aging Mouse Brain data, the exported feature_grouping_results.csv reproduces 2604 annotated ISFs and 6055 alternative adducts combined into unique peak groups
-- Every annotated ISF satisfies both criteria: its m/z is present in the parent ion's MS/MS spectrum and its scan-to-scan Pearson correlation with the parent's peak shape exceeds r > 0.7
+- Every annotated ISF satisfies both criteria: its m/z is present in the parent ion's MS/MS spectrum and its scan-to-scan Pearson correlation with the parent's peak shape exceeds r > 0.7. With fewer than 5 scans in common, retention times within 0.05 min replace the correlation, and the m/z must still be in that spectrum.
 - Correct annotation of spiked tracers D5-glutamine and D5-glutamic acid alongside endogenous metabolites
 - Isotope features are grouped first within each aligned feature group before ISF and adduct annotation is applied to remaining features
 - Single-file output keeps the peak_shape column empty of full traces unless Params.output_peak_shape = True was explicitly set

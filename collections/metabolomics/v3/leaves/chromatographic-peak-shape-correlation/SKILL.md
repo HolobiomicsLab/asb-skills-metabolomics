@@ -54,7 +54,7 @@ n_claims: 12
 
 ## Summary
 
-Annotates in-source fragments (ISFs) and co-eluting adduct/isotope groups in LC-MS data by requiring a candidate fragment's m/z to appear in the parent's MS/MS spectrum AND its scan-to-scan Pearson correlation with the parent peak shape to exceed r > 0.7. This two-criterion strategy is how MassCube grouped 2604 ISFs and 6055 alternative adducts in the Metabolome Atlas of the Aging Mouse Brain dataset.
+Annotates in-source fragments (ISFs) by requiring a candidate fragment's m/z to appear in the parent's MS/MS spectrum AND its scan-to-scan Pearson correlation with the parent peak shape to exceed r > 0.7 (with fewer than 5 scans in common, the retention times must agree within 0.05 min instead). Adducts have the same correlation test, but their m/z difference must agree with a defined value instead; isotopes are found first, by m/z difference and retention time. This is how MassCube grouped 2604 ISFs and 6055 alternative adducts in the Metabolome Atlas of the Aging Mouse Brain dataset.
 
 ## When to use
 
@@ -80,7 +80,7 @@ Use when processing untargeted LC-MS raw data (mzML or Bruker .d) where co-eluti
 
 ## How to apply
 
-After running MassCube's untargeted_metabolomics_workflow (feature detection, gap filling, alignment, reloading from the versioned .mcraw cache), perform aligned feature grouping, first grouping isotope features within each aligned feature group. For each candidate in-source fragment, apply two criteria: (1) the fragment's m/z must be present in the parent ion's MS/MS spectrum, and (2) the scan-to-scan Pearson correlation between the fragment's peak shape and the parent's peak shape must exceed r > 0.7. Only candidates passing both tests are annotated as ISFs; remaining grouped features are then annotated as adducts to complete adduct grouping including in-source fragments. The rationale is that a true ISF co-elutes perfectly with its parent and is supported by fragment evidence in MS/MS, whereas unrelated co-eluting metabolites fail the peak-shape correlation. Correct ISF annotation was demonstrated for D5-glutamine, D5-glutamic acid and endogenous metabolites.
+After running MassCube's untargeted_metabolomics_workflow (feature detection, gap filling, alignment, reloading from the versioned .mcraw cache), perform aligned feature grouping, first grouping isotope features within each aligned feature group. For each candidate in-source fragment, apply two criteria: (1) the fragment's m/z must be present in the parent ion's MS/MS spectrum, and (2) the scan-to-scan Pearson correlation between the fragment's peak shape and the parent's peak shape must exceed r > 0.7 (with fewer than 5 scans in common, the retention times must agree within 0.05 min instead). Only candidates passing both tests are annotated as ISFs; the features left are not adducts by default: a pair is annotated as adducts when its m/z difference agrees with the defined value and it passes the same correlation test. The rationale is that a true ISF co-elutes perfectly with its parent and is supported by fragment evidence in MS/MS, whereas unrelated co-eluting metabolites fail the peak-shape correlation. Correct ISF annotation was demonstrated for D5-glutamine, D5-glutamic acid and endogenous metabolites.
 
 ## Related tools
 
@@ -97,7 +97,7 @@ from masscube import read_raw_file_to_obj; data = read_raw_file_to_obj('sample.m
 
 - Reproduce the reported tallies on the Metabolome Atlas of the Aging Mouse Brain data: 2604 ISFs and 6055 alternative adducts combined into unique peak groups in feature_grouping_results.csv
 - Spot-check known tracers: ISF annotation must be correct for D5-glutamine, D5-glutamic acid and the endogenous metabolites
-- Every annotated ISF must satisfy both criteria: fragment m/z present in the parent's MS/MS spectrum AND scan-to-scan Pearson correlation r > 0.7 with the parent peak shape
+- Every annotated ISF must satisfy both criteria: fragment m/z present in the parent's MS/MS spectrum AND scan-to-scan Pearson correlation r > 0.7 with the parent peak shape. With fewer than 5 scans in common, retention times within 0.05 min replace the correlation, and the m/z must still be in that spectrum.
 - Isotope features are grouped within each aligned feature group before ISF/adduct annotation is applied
 - Single-file output should omit full chromatographic traces unless Params.output_peak_shape = True was explicitly set
 

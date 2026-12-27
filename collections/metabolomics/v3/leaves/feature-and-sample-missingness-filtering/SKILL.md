@@ -55,7 +55,7 @@ n_claims: 8
 
 ## Summary
 
-A preprocessing step from the NormalizeMets workflow that drops metabolite features and samples exceeding a missingness threshold and imputes remaining gaps, using k-th nearest neighbour (knn) or half-minimum replacement.
+A preprocessing step from the NormalizeMets workflow that drops metabolite features and samples at or above a missingness threshold and imputes remaining gaps, using k-th nearest neighbour (knn) or half-minimum replacement.
 
 ## When to use
 
@@ -81,7 +81,7 @@ Use when a metabolomics feature data matrix (peak intensities) contains missing 
 
 ## How to apply
 
-Load the metabolomics data in the NormalizeMets three-part format (featuredata matrix of peak intensities with samples as rows and metabolites as columns, plus sampledata and metabolitedata dataframes). Optionally log-transform featuredata with LogTransform(zerotona=TRUE) first. Call MissingValues on the featuredata with feature.cutoff=0.8 and sample.cutoff=0.8: features and samples missing more than these proportions are dropped, so a feature/samples is retained only if present in at least 80% of samples/features. Set method='knn' with k=10 to impute remaining gaps via k-nearest neighbours, or method='replace' to substitute half the minimum observed value. The completed matrix is returned as imp$featuredata and feeds downstream normalization (e.g. NormQcmets, NormScaling).
+Load the metabolomics data in the NormalizeMets three-part format (featuredata matrix of peak intensities with samples as rows and metabolites as columns, plus sampledata and metabolitedata dataframes). Optionally log-transform featuredata with LogTransform(zerotona=TRUE) first. Call MissingValues on the featuredata with feature.cutoff=0.8 and sample.cutoff=0.8: the package first drops a feature missing in 80% or more of the samples, then drops a sample when the values it still misses, among the features kept, number at least 80% of the original count of features. The gaps that remain are imputed. Set method='knn' with k=10 to impute remaining gaps via k-nearest neighbours, or method='replace' to substitute half the minimum observed value. The completed matrix is returned as imp$featuredata and feeds downstream normalization (e.g. NormQcmets, NormScaling).
 
 ## Related tools
 
@@ -97,7 +97,7 @@ imp <- MissingValues(logdata$featuredata, sampledata_eg, metabolitedata_eg, feat
 
 ## Evaluation signals
 
-- Features and samples retained in imp$featuredata satisfy the cutoffs: each retained feature has non-missing values in ≥80% of samples (feature.cutoff=0.8) and each retained sample in ≥80% of features (sample.cutoff=0.8)
+- Features and samples retained in imp$featuredata satisfy the cutoffs: before imputation, each retained feature was missing in less than 80% of the samples (feature.cutoff=0.8), and the missing values of each retained sample, counted among the features kept, numbered less than 80% of the original count of features (sample.cutoff=0.8). When many features are dropped, such a sample can miss more than 80% of the features kept
 - No missing values remain in imp$featuredata — every gap below the cutoffs is imputed via knn (k=10) or half-minimum replacement
 - Row and column names of the output match the original unique sample and metabolite names after filtering
 - The output matrix dimensions are consistent with the number of features/samples passing the 0.8 cutoffs applied to the input logdata$featuredata

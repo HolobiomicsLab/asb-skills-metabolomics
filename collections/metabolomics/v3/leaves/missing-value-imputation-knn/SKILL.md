@@ -9,8 +9,7 @@ when_to_use_negative:
 - Zeros represent true below-detection-limit observations to be converted to NA by
   LogTransform(zerotona=TRUE) — that conversion belongs to the LogTransform step,
   not to imputation.
-- Features or samples exceed the missingness thresholds (more than 20% missing under
-  the 0.8 cutoffs), in which case they are dropped rather than imputed and imputation
+- Features or samples reach the missingness cutoffs (with 0.8, a feature missing in 80% or more of the samples, or a sample whose missing values among the features kept number at least 80% of the original count of features), in which case they are dropped rather than imputed and imputation
   alone would be the wrong remedy.
 edam_operation: http://edamontology.org/operation_0289
 edam_topics:
@@ -69,7 +68,7 @@ Use when a metabolomics featuredata matrix (log-transformed peak intensities) st
 
 - The input is already a complete, imputed feature matrix ready for normalization (proceed directly to NormScaling or NormQcmets).
 - Zeros represent true below-detection-limit observations to be converted to NA by LogTransform(zerotona=TRUE) — that conversion belongs to the LogTransform step, not to imputation.
-- Features or samples exceed the missingness thresholds (more than 20% missing under the 0.8 cutoffs), in which case they are dropped rather than imputed and imputation alone would be the wrong remedy.
+- Features or samples reach the missingness cutoffs (with 0.8, a feature missing in 80% or more of the samples, or a sample whose missing values among the features kept number at least 80% of the original count of features), in which case they are dropped rather than imputed and imputation alone would be the wrong remedy.
 
 ## Inputs
 
@@ -84,7 +83,7 @@ Use when a metabolomics featuredata matrix (log-transformed peak intensities) st
 
 ## How to apply
 
-Load the alldata_eg example dataset (or your own data) and extract the featuredata, sampledata, and metabolitedata components, then log-transform featuredata with LogTransform(zerotona=TRUE) to obtain logdata. Call MissingValues on logdata$featuredata together with sampledata and metabolitedata, setting feature.cutoff=0.8 and sample.cutoff=0.8 so that features or samples missing more than 20% of values are dropped, and method='knn' with k=10 so remaining gaps are imputed by k-nearest neighbours. Choose method='replace' instead when the appropriate model is replacement by half the minimum observed intensity. The rationale is that normalization methods in NormalizeMets require a complete, analysis-ready matrix, and the vignette pipeline feeds imp$featuredata directly into downstream steps such as NormScaling.
+Load the alldata_eg example dataset (or your own data) and extract the featuredata, sampledata, and metabolitedata components, then log-transform featuredata with LogTransform(zerotona=TRUE) to obtain logdata. Call MissingValues on logdata$featuredata together with sampledata and metabolitedata, setting feature.cutoff=0.8 and sample.cutoff=0.8 so that a feature missing in 80% or more of the samples is dropped first, then a sample whose missing values, counted among the features kept, number at least 80% of the original count of features, and method='knn' with k=10 so remaining gaps are imputed by k-nearest neighbours. Choose method='replace' instead when the appropriate model is replacement by half the minimum observed intensity. The rationale is that normalization methods in NormalizeMets require a complete, analysis-ready matrix, and the vignette pipeline feeds imp$featuredata directly into downstream steps such as NormScaling.
 
 ## Related tools
 
@@ -101,7 +100,7 @@ imp <- MissingValues(logdata$featuredata, sampledata_eg, metabolitedata_eg, feat
 ## Evaluation signals
 
 - The returned object exposes imp$featuredata with no remaining NA values after imputation.
-- Features and samples with more than 20% missing values (i.e., failing the 0.8 cutoffs) have been removed from the output matrix.
+- Features missing in 80% or more of the samples have been removed from the output matrix, then samples whose missing values, counted among the features kept, numbered at least 80% of the original count of features.
 - Row names of the output featuredata are the surviving unique sample names and column names are the surviving metabolite names from the input.
 - The matrix dimensions are reduced consistently for rows and columns relative to the pre-filter input.
 - Downstream steps (e.g., NormScaling with method='median') accept the matrix without missing-value errors.

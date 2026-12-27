@@ -99,7 +99,7 @@ Load the two XCMS peak-picked feature tables and characterize each feature by th
 ## Evaluation signals
 
 - For Dataset 1 (MESA vs Rotterdam, ESI+), the Step 1 all-possible-matches stage should yield 5426 candidate matches before uniqueness resolution
-- After Step 2, 4953 features should be uniquely matched, and of 604 manually annotated features, 585 (96.8%) should be correct
+- After Step 2, 5365 features should be uniquely matched. Step 3 removes 412 poor matches and leaves 4953, and 585 of the 604 manually annotated features should be correct (the article prints 96.8%)
 - Annotated-feature check: for the second example, 2324 unique matches with 79 of 87 annotated features correct (90.8%)
 - On the simulated Dataset 3 (4755 features per dataset), 99.6% of matches should be correct
 - Distance plots from the initial matching should show the inter-dataset shifts of RT, MZ, and FI; missed annotated matches should predominantly be features that behave very differently from these modeled shifts

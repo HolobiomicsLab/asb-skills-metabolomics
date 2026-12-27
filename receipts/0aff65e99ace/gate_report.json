@@ -1,6 +1,6 @@
 {
   "schema": "asbb-release-gate/1.1",
-  "generated_at": "2026-11-15T19:14:02.588016+00:00",
+  "generated_at": "2026-12-27T12:14:05.762064+00:00",
   "collection_dir": "collections/metabolomics/v3",
   "corpus_path": "collections/metabolomics/v3/corpus.yaml",
   "mode": "strict",
@@ -54,7 +54,7 @@
   },
   "binding": {
     "payload": {
-      "sha256": "3916006402604fa0e7d48c27376b30d34829312a2256658b5ec051844c13c12b",
+      "sha256": "3b162ed9c153f2635c87df2cd2a78b0c5ad2d83a74cc64615c73f0fa8055f5ad",
       "entries": [
         {
           "path": ".claude-plugin",
@@ -68,7 +68,7 @@
         {
           "path": ".zenodo.json",
           "bytes": 3192,
-          "sha256": "b1d81e936e90e23400a2c4e14bbe3fdac05e7105a91c7943a37cbaff92e5467e"
+          "sha256": "5400802294af6ff12f5500c53237a9939a63461b5f682b753b3cc1a6bf20b3d9"
         },
         {
           "path": "CITATION.cff",
@@ -1114,8 +1114,8 @@
         },
         {
           "path": "leaves/adduct-grouping-lc-ms/SKILL.md",
-          "bytes": 6983,
-          "sha256": "a688e99596e0f5274de98a2302f704f65b10801ffcfd4d00fc02b5d909cafe66"
+          "bytes": 7366,
+          "sha256": "d33e6677b4517454ae4700642bd174947d0656cf2b6bb8f1b2c9b847e64e78e2"
         },
         {
           "path": "leaves/adduct-informed-precursor-deconvolution",
@@ -6370,8 +6370,8 @@
         },
         {
           "path": "leaves/blank-background-signal-estimation/SKILL.md",
-          "bytes": 8131,
-          "sha256": "cac3dacfd485b6920f3fa87ab2f3ff05dcabdf81d242e5742969545c5acd33b7"
+          "bytes": 8250,
+          "sha256": "59b59f882b6179d6e9da252908c1c69b90d51ee3e78956a6e3703ef06b596ff1"
         },
         {
           "path": "leaves/blank-contamination-peak-area-filtering",
@@ -10816,8 +10816,8 @@
         },
         {
           "path": "leaves/chromatographic-peak-shape-correlation/SKILL.md",
-          "bytes": 7533,
-          "sha256": "1ab9c364793de2d8b06325cf05d6540a71f55f476f02cf41835507ef077eff83"
+          "bytes": 8006,
+          "sha256": "5fd1f9ced08666bf4c3acce2b2fd46dfe8ea0693217d0cf1cf27f480d68a7006"
         },
         {
           "path": "leaves/chromatographic-peak-shape-correlation-analysis",
@@ -15496,8 +15496,8 @@
         },
         {
           "path": "leaves/cosine-score-threshold-edge-pruning/SKILL.md",
-          "bytes": 6079,
-          "sha256": "16dddb35ee2541578181dc6d292b076ba0dd281260cb6bfff505d14ad10cbdf1"
+          "bytes": 6343,
+          "sha256": "591077dcae98da245afa197d80c197ce989f9991e90c226a72b697ed696fcb53"
         },
         {
           "path": "leaves/cosine-similarity-baseline-comparison",
@@ -24892,8 +24892,8 @@
         },
         {
           "path": "leaves/feature-and-sample-missingness-filtering/SKILL.md",
-          "bytes": 6958,
-          "sha256": "5dda7b8cc2cfbed12e78466ff487855659708bf5c5c97dc8308ca2f408b01673"
+          "bytes": 7246,
+          "sha256": "2e0d9f8e9d48011a9cbe70ba585a82527aa9abce8f4f4f6b3be4aaa3a995d31d"
         },
         {
           "path": "leaves/feature-annotation-mapping-with-xenobiotic-flags",
@@ -25234,8 +25234,8 @@
         },
         {
           "path": "leaves/feature-intensity-shift-characterization/SKILL.md",
-          "bytes": 7793,
-          "sha256": "f7b17396ff0afb8076a0d52e7575bb4d4ee2fb5589fea742d05b940b7048f273"
+          "bytes": 7871,
+          "sha256": "ebe94521a30c87a25322ddb71fcc43b8a2f27a02dfe6f7ffed6b34350d5be8c0"
         },
         {
           "path": "leaves/feature-labeling-convention-formatting",
@@ -33874,8 +33874,8 @@
         },
         {
           "path": "leaves/in-source-fragment-annotation/SKILL.md",
-          "bytes": 6866,
-          "sha256": "8b2dcaafa9b7b825567244c5ddd79d4af61f54b7bb82f0292bf94e8cd0340b76"
+          "bytes": 7195,
+          "sha256": "7fb4b3b3f43611cd7270697339627119ab23af86aaded16695c4649b9f815354"
         },
         {
           "path": "leaves/in-source-fragment-correlation-clustering",
@@ -40039,8 +40039,8 @@
         },
         {
           "path": "leaves/lc-ms-feature-correspondence-matching/SKILL.md",
-          "bytes": 9037,
-          "sha256": "391001cc3625d0ead8ccb4aef1992cd8124a2909055e1fd1cd7edd4c7926619c"
+          "bytes": 9113,
+          "sha256": "559c178f56a99998154da9b8abafe46209425ba55ea584b505fbbe88bdb44a50"
         },
         {
           "path": "leaves/lc-ms-feature-detection--361fba201e66becd",
@@ -40417,8 +40417,8 @@
         },
         {
           "path": "leaves/lc-ms-isotope-feature-grouping/SKILL.md",
-          "bytes": 7385,
-          "sha256": "d130d13ef65fb0a6c66d1e4ef566e6b50c7fd370db1615a234a00b9928e36825"
+          "bytes": 7900,
+          "sha256": "fb1cd87f259e2d06a7baebec9c8ffdc983ca5e93d9835177e27978ac41a4fd93"
         },
         {
           "path": "leaves/lc-ms-maintenance-event-alignment",
@@ -48049,8 +48049,8 @@
         },
         {
           "path": "leaves/mass-spectrometry-feature-retention-curation/SKILL.md",
-          "bytes": 6061,
-          "sha256": "51cadbcbc0bc76562411b15309e30f0dcbcebdb1ad7469bfa23c4b8211767b0c"
+          "bytes": 6309,
+          "sha256": "e82af0eb173caa7a6c4742566b7f74d36bc156bb906d2db23f8fd718e89d258c"
         },
         {
           "path": "leaves/mass-spectrometry-feature-table-import",
@@ -52270,8 +52270,8 @@
         },
         {
           "path": "leaves/metabolite-matrix-missing-value-preprocessing/SKILL.md",
-          "bytes": 6325,
-          "sha256": "6491b20239840e6e31176cec78c77aad9901047f5501dd414896724fd9ec541a"
+          "bytes": 6680,
+          "sha256": "a542801b2abb4b0c222b6931f274d28ee92f7d322878490fb43fdfef6e74565a"
         },
         {
           "path": "leaves/metabolite-measurement-heatmap-visualization",
@@ -55861,8 +55861,8 @@
         },
         {
           "path": "leaves/metabolomics-workflow-execution/SKILL.md",
-          "bytes": 7369,
-          "sha256": "4fb55b0abada25f0fc14edb9862fe5eb17cc2375e82ddb995173e276c032f291"
+          "bytes": 7686,
+          "sha256": "55b430def6b55135d73eb900fe751782deb13585ec65becd7d47d10a4ad2e3da"
         },
         {
           "path": "leaves/metabolomics-workflow-step-classification",
@@ -57625,8 +57625,8 @@
         },
         {
           "path": "leaves/missing-value-imputation-knn/SKILL.md",
-          "bytes": 6510,
-          "sha256": "59e916f7d4dc9314add126cfa0ccd02e12f30954c2339b24b5808b43a0e62b93"
+          "bytes": 6962,
+          "sha256": "294466e3e7c3ffd1cbef2d5229d90bcf1a82812a649e2bf96544ac4b162c227f"
         },
         {
           "path": "leaves/missing-value-imputation-method-comparison",
@@ -59632,8 +59632,8 @@
         },
         {
           "path": "leaves/molecular-network-edge-filtering--b99729841973e2fd/SKILL.md",
-          "bytes": 6889,
-          "sha256": "257f9dba961791c957933e3957e8796ee785719a2cadb3165a0d49c778119e62"
+          "bytes": 7189,
+          "sha256": "bf4f6792f6fefc95e0e7b4beb3971b557d160cc35e6d46c572692322158f99b0"
         },
         {
           "path": "leaves/molecular-network-edge-filtering--d4d3c518534e2fb4",
@@ -66364,8 +66364,8 @@
         },
         {
           "path": "leaves/mz-matching-threshold-tuning/SKILL.md",
-          "bytes": 8378,
-          "sha256": "0ee0de9913f273f508b666e1ebdab2ca3e25f2f8432e420aa5c15e7e04c98c55"
+          "bytes": 8449,
+          "sha256": "75defeba5e6eb815f6affd397cc46111647bfc6290956978282d3044eb5b5be6"
         },
         {
           "path": "leaves/mz-offset-histogram-detection",
@@ -85876,8 +85876,8 @@
         },
         {
           "path": "leaves/retention-time-drift-tolerance-setting/SKILL.md",
-          "bytes": 7976,
-          "sha256": "0e2715cda64e4e103b075c0b88d74d5995d76085a6e9b895f9d012ab8aa0da42"
+          "bytes": 8009,
+          "sha256": "dde5b48f3509769fa2bbd64a8922955bf7975231db2e678eaa8f48b37306d798"
         },
         {
           "path": "leaves/retention-time-error-metric-computation",
@@ -88099,8 +88099,8 @@
         },
         {
           "path": "leaves/sample-metadata-stratification-gf-vs-spf/SKILL.md",
-          "bytes": 7423,
-          "sha256": "c4785cff06a37346313dbe5c30ea22727795ec79fa78a62287971cc3e59b906d"
+          "bytes": 7681,
+          "sha256": "2abfa3fa5dd77ebac73a92c50f5511ba2bac12d45d5582b52b5ad07ec47ad0df"
         },
         {
           "path": "leaves/sample-metadata-table-construction",
@@ -88243,8 +88243,8 @@
         },
         {
           "path": "leaves/sample-wise-scaling-normalization/SKILL.md",
-          "bytes": 6845,
-          "sha256": "93dc58af8fb15ea68c52a69d924fe0f00abab938b66535b15ab8445db15c2f57"
+          "bytes": 6975,
+          "sha256": "dc10f0a31c276034c2d8bc4b699ac3ddf48df481fb76712b23a0c68456a21c11"
         },
         {
           "path": "leaves/sampling-area-overlap-normalization-to-per-cell-molecular-assignment",
@@ -93472,8 +93472,8 @@
         },
         {
           "path": "leaves/spectral-file-parsing-mgf/SKILL.md",
-          "bytes": 7116,
-          "sha256": "fd790e0107ad7719a002c7556c1d27fee391d2786d138d148811e2fb033bed48"
+          "bytes": 7196,
+          "sha256": "65bd8e988d13a60d931ba14063bbfcdafb7afc1275e1646b3c6584357b60665b"
         },
         {
           "path": "leaves/spectral-formula-prediction-inference",
@@ -117374,5 +117374,5 @@
       "coverage": {}
     }
   ],
-  "receipt_sha256": "a3c6de5d14d0e9ddbcdbcee32ba13dc998c018e7a394f10d344d24d050b5edb7"
+  "receipt_sha256": "c1fb02cf9ddcb4dba0f0243b586d6433f47991e44a168441e4de4b853b7241d2"
 }

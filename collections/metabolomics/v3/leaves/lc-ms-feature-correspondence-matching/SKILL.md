@@ -104,8 +104,8 @@ matlab -r "M2S; % load feature tables, set RT=1 min, MZ=0.025 Da, FI thresholds,
 ## Evaluation signals
 
 - Step 1 candidate-match count matches expected magnitude (e.g., 5426 candidates for Dataset 1 ESI+ before uniqueness resolution)
-- Step 2 produces a plausible number of unique matches (4953 on Dataset 1; 2324 on Dataset 2 after QC and trimming)
-- Validation against manually annotated features (MSI level 2) yields >= ~90-97% correct matches (585/604 = 96.8% on Dataset 1; 79/87 = 90.8% on Dataset 2)
+- Step 2 produces a plausible number of unique matches (5365 on Dataset 1, 2486 on Dataset 2), and Step 3, which removes poor matches, leaves 4953 and 2324
+- Validation against manually annotated features (MSI level 2) yields >= ~90-97% correct matches (585 of 604 on Dataset 1, which the article prints as 96.8%; 79 of 87, or 90.8%, on Dataset 2)
 - Simulated-data check: 99.6% correct matches on a synthetic dataset with 4755 features per dataset, and the same match assignment is recovered across 'cross' vs 'circle' neighbor definitions
 - Comparison to metabCombiner on three other dataset pairs shows equal or better matching quality, confirming no systematic over- or under-matching relative to the alternative
 

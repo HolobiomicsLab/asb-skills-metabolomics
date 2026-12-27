@@ -58,7 +58,7 @@ n_claims: 7
 
 ## Summary
 
-Filters MS/MS spectra from a GNPS molecular networking job to isolate microbe-consensus spectra before microbeMASST searching: retain spectra present in SPF animals, then remove any spectrum that has a molecular-network edge with cosine similarity > 0.7 and delta parent mass ± 0.02 Da to a GF-only spectrum.
+Filters MS/MS spectra from a GNPS molecular networking job to isolate microbe-consensus spectra before microbeMASST searching: retain spectra present in SPF animals, then remove any spectrum that has a molecular-network edge with cosine similarity > 0.7 and delta parent mass ± 0.02 Da to a spectrum present in GF animals.
 
 ## When to use
 
@@ -78,12 +78,12 @@ Use when preparing a filtered .mgf input for microbeMASST batch search from a de
 
 ## Outputs
 
-- Filtered .mgf containing condition-unique consensus MS/MS spectra (10,047 spectra in the paper)
+- Filtered .mgf containing the SPF-present consensus MS/MS spectra that have no such edge (the article reports 10,047 SPF-unique spectra for its data)
 - Set of removed spectra (GF-linked) for downstream provenance
 
 ## How to apply
 
-Download the spectra (.mgf) and molecular networking edge files from the deposited GNPS job (e.g. 893fd89b52dc4c07a292485404f97723) and parse the metadata to identify which scans are present in SPF animals versus GF-only. Using the molecular networking edge table, remove any SPF spectrum that has an edge to a GF-only spectrum with cosine similarity > 0.7 and a delta parent ion mass of ± 0.02 Da. Retain the remaining SPF-present spectra and write them to a single .mgf file. Rationale: these thresholds are exactly the molecular networking criteria used in the paper, so filtering by them removes GF-linked analogs while keeping condition-unique consensus spectra; the resulting file is directly consumable as a batch microbeMASST input generated via MZmine. In the paper's case this yields 10,047 SPF-unique spectra, which can be used as a validation count.
+Download the spectra (.mgf) and molecular networking edge files from the deposited GNPS job (e.g. 893fd89b52dc4c07a292485404f97723) and parse the metadata to identify which scans are present in SPF animals and which are present in GF animals. Using the molecular networking edge table, remove any SPF spectrum that has an edge to a spectrum present in GF animals with cosine similarity > 0.7 and a delta parent ion mass of ± 0.02 Da. Retain the remaining SPF-present spectra and write them to a single .mgf file. Rationale: these thresholds are exactly the molecular networking criteria used in the paper, so filtering by them removes the spectra linked to GF ones. It does not prove that the others are absent from GF animals: check that in the feature table. The resulting file is directly consumable as a batch microbeMASST input generated via MZmine. The article reports 10,047 SPF-unique spectra for its data; its Methods give the same number before this filter, so it does not validate the step.
 
 ## Related tools
 
@@ -99,9 +99,9 @@ python jobs.py --input filtered_spf.mgf --output_prefix spf_masst
 
 ## Evaluation signals
 
-- Output .mgf must contain exactly 10,047 spectra, matching the paper's filtered SPF-unique set
+- On the article's data, the number of spectra searched is 10,047; the Methods give the same number before the edge filter, so check the edges themselves, not only this count
 - Every retained scan must be present in SPF animals per the parsed metadata
-- Every retained scan must have no edge to a GF-only spectrum with cosine > 0.7 and Δm/z within 0.02 Da in the edge table
+- Every retained scan must have no edge to a spectrum present in GF animals with cosine > 0.7 and Δm/z within 0.02 Da in the edge table
 - Edge criterion must use the same cosine and mass tolerance as the molecular networking job (± 0.02 Da, cosine > 0.7)
 - Filtered file must load as a valid .mgf batch input for microbeMASST generated via MZmine
 

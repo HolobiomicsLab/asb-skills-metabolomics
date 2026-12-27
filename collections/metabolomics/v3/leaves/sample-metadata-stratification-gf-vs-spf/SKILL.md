@@ -56,7 +56,7 @@ n_claims: 6
 
 ## Summary
 
-Stratifies MS/MS spectra from a molecular networking job by sample metadata (germ-free vs SPF mouse groups) to isolate SPF-present spectra, then uses the networking edge table (cosine > 0.7, delta m/z within 0.02 Da) to remove spectra connected to GF-only spectra, producing the SPF-unique consensus set.
+Stratifies MS/MS spectra from a molecular networking job by sample metadata (germ-free vs SPF mouse groups) to isolate SPF-present spectra, then uses the networking edge table (cosine > 0.7, delta m/z within 0.02 Da) to remove spectra connected to spectra present in GF animals, producing the consensus set that the article calls SPF-unique.
 
 ## When to use
 
@@ -76,12 +76,12 @@ Use when you have a GNPS molecular networking job (spectra .mgf plus edges file)
 
 ## Outputs
 
-- Filtered single .mgf file of SPF-unique spectra (10,047 spectra in the paper) suitable as microbeMASST batch input
-- Log/count of removed spectra (those with edges to GF-only spectra, cosine > 0.7, delta m/z ± 0.02 Da)
+- Filtered single .mgf file of the SPF-present spectra that have no such edge (the article reports 10,047 SPF-unique spectra for its data), suitable as microbeMASST batch input
+- Log/count of removed spectra (those with edges to spectra present in GF animals, cosine > 0.7, delta m/z ± 0.02 Da)
 
 ## How to apply
 
-Download the spectra (.mgf) and molecular networking edges files from the deposited GNPS job (e.g., job 893fd89b52dc4c07a292485404f97723), and parse the sample metadata to tag each scan by its group membership (here, presence in SPF vs GF animals). Load the molecular networking edge table and remove any SPF-present spectrum that shares an edge with a GF-only spectrum where the edge cosine similarity exceeds 0.7 and the delta parent ion mass is within ±0.02 Da — these edges indicate the ion is also present in germ-free animals and therefore not microbe-specific. Retain the remaining spectra that are present in SPF animals and write the filtered set to a single .mgf file (10,047 spectra in the paper) formatted as an MZmine-derived molecular networking input for downstream microbeMASST batch searching. Rationale: metadata stratification first, then network-topology filtering, ensures the searched spectra are both observed in SPF mice and not structurally adjacent (by cosine > 0.7, ±0.02 Da) to germ-free spectra.
+Download the spectra (.mgf) and molecular networking edges files from the deposited GNPS job (e.g., job 893fd89b52dc4c07a292485404f97723), and parse the sample metadata to tag each scan by its group membership (here, presence in SPF vs GF animals). Load the molecular networking edge table and remove any SPF-present spectrum that shares an edge with a spectrum present in GF animals where the edge cosine similarity exceeds 0.7 and the delta parent ion mass is within ±0.02 Da — such an edge links the spectrum to a similar one seen in germ-free animals, so it may not be microbe-specific. It does not prove that the same molecule is present there. Retain the remaining spectra that are present in SPF animals and write the filtered set to a single .mgf file (10,047 spectra in the paper) formatted as an MZmine-derived molecular networking input for downstream microbeMASST batch searching. Rationale: metadata stratification first, then network-topology filtering, ensures the searched spectra are both observed in SPF mice and not structurally adjacent (by cosine > 0.7, ±0.02 Da) to germ-free spectra.
 
 ## Related tools
 
@@ -97,11 +97,11 @@ python filter_spf_unique.py --mgf GNPS_893fd89b52dc4c07a292485404f97723.mgf --ed
 
 ## Evaluation signals
 
-- The resulting .mgf must contain exactly 10,047 spectra for the GF/SPF mouse job, matching the filtered input used for microbeMASST searching in the paper
-- Every removed spectrum must trace to at least one edge with cosine similarity > 0.7 and delta parent ion mass within ±0.02 Da to a GF-only spectrum in the edge table
+- For the GF/SPF mouse job, the article searched 10,047 spectra; its Methods give the same number before the edge filter, so check the edges too
+- Every SPF-present spectrum that was removed must trace to at least one edge with cosine similarity > 0.7 and delta parent ion mass within ±0.02 Da to a spectrum present in GF animals in the edge table
 - Every retained spectrum must be annotated as present in SPF animals by the sample metadata
 - The output .mgf must remain valid as a single MZmine-generated molecular networking file for microbeMASST batch searching
-- A spectrum with any GF-connected edge outside the 0.7/0.02 Da cutoff thresholds should be retained, not removed
+- An edge outside the 0.7/0.02 Da cutoffs is no reason to remove a spectrum. One edge within both cutoffs is enough to remove it, whatever its other edges
 
 ## Limitations
 

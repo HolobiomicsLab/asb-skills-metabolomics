@@ -78,7 +78,7 @@ Use when a GNPS molecular networking job has produced .mgf and edges files and y
 
 ## How to apply
 
-Download the spectra (.mgf) and molecular networking edges files from the deposited GNPS job (e.g. 893fd89b52dc4c07a292485404f97723). Parse sample metadata to determine which scans are present in the condition of interest (e.g. SPF animals) and which occur only in the control (GF animals). Using the edge table, remove spectra that connect — via cosine similarity > 0.7 and delta parent ion mass within ± 0.02 Da — to control-only spectra, then write the remaining condition-present spectra to a single .mgf file. The rationale is that edge-linked features often represent analogues or adducts of control-derived metabolites; excluding them prevents microbeMASST searches being dominated by such relatives.
+Download the spectra (.mgf) and molecular networking edges files from the deposited GNPS job (e.g. 893fd89b52dc4c07a292485404f97723). Parse sample metadata to determine which scans are present in the condition of interest (e.g. SPF animals) and which are present in the control (GF animals). Using the edge table, remove spectra that connect — via cosine similarity > 0.7 and delta parent ion mass within ± 0.02 Da — to spectra present in the control, whether or not they are also in the condition of interest, then write the remaining condition-present spectra to a single .mgf file. The rationale is that edge-linked features often represent analogues or adducts of control-derived metabolites; excluding them prevents microbeMASST searches being dominated by such relatives.
 
 ## Related tools
 
@@ -93,9 +93,9 @@ python code/jobs.py  # with the filtered 10,047-spectrum .mgf added as ("input/i
 
 ## Evaluation signals
 
-- the resulting .mgf contains exactly the expected number of spectra (e.g. 10,047 in the GF/SPF mouse case)
-- every removed scan has at least one edge with cosine > 0.7 and delta m/z within ± 0.02 Da to a control-condition spectrum
-- no scan retained in the output .mgf is edge-connected to a control-only spectrum under those thresholds
+- the number of spectra is consistent with the study (the article gives 10,047 SPF spectra both before the edge filter, in its Methods, and for the search, so this number does not show that the filter ran)
+- every scan removed by the edge filter, among those present in the condition of interest, has at least one edge with cosine > 0.7 and delta m/z within ± 0.02 Da to a control-condition spectrum
+- no scan retained in the output .mgf is edge-connected to a spectrum present in the control under those thresholds
 - all retained scans correspond to features observed in the condition-of-interest samples according to the metadata
 - re-running the filtering on the same inputs reproduces the identical filtered set
 
