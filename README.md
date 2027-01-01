@@ -146,6 +146,24 @@ The eight packs under [`packs/metabolomics/`](packs/metabolomics/README.md) are 
 - Full routes, semantic cache and grounding: [`collections/metabolomics/v3/USAGE.md`](collections/metabolomics/v3/USAGE.md).
 - Cite the collection's version DOI and the source DOI of every skill used.
 
+## Query without installing
+
+Release `metabolomics-v3.1.1` is also served by the read-only ASB MCP service, together with the nine other collections. The service needs no key and installs nothing:
+
+```bash
+claude mcp add --transport http asb https://holobiomicslab.cnrs.fr/asb/mcp.php
+```
+
+As surveyed on 2027-01-01, the service serves 11,580 of the 11,830 records of this release: 10,644 can be read in full, and 936 are described with a link to their released file in this repository, pinned to commit `0eb9942cad2c`. The other 250 records are not indexed by the service. A readable text is no proof of scientific validity: check each step against the cited paper.
+
+For example, the tool `search_skills` called with
+
+```json
+{"goal": "blank signal filtering", "domain": "metabolomics", "limit": 3}
+```
+
+returned 1 record on that date. The [guide of the service](https://github.com/HolobiomicsLab/asb-skill-collections/blob/main/docs/remote-service.md) describes its five tools, its limits and what the three states of a record mean. To browse by hand, open the [page of this collection](https://holobiomicslab.cnrs.fr/asb/collections/metabolomics/).
+
 ## Search offline
 
 The search script needs only the Python standard library.
