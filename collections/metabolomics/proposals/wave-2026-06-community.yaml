@@ -17,9 +17,9 @@ source: community proposals (GitHub issues #11–#16), curator-normalized
 policy: OPEN_ACCESS_POLICY.md (OA verified per entry; unresolved tiers flagged in triage)
 wave: community-2026-06
 summary:
-  total: 6
+  total: 5
   included: 1   # Masster (shipped as a repository-tier skill, not a corpus paper)
-  hold: 5
+  hold: 4
 
 papers:
 - name: RforMassSpectrometry
@@ -157,40 +157,8 @@ papers:
       license_tier: noncommercial), on the owner's confirmation with the tool's
       author that inclusion is approved.
 
-- name: OmniPath Metabo
-  # DOI prefix 10.64898 is openRxiv (bioRxiv/medRxiv's registrant since the Cold Spring
-  # Harbor handover). It is NOT a typo for the legacy 10.1101 prefix. Do not "correct" it.
-  doi: 10.64898/2026.06.18.733117
-  title: 'OmniPath Metabo: chemical structures, interactions and mechanisms to study the metabolome'
-  year: 2026
-  category: Databases
-  repo_url: https://github.com/saezlab/omnipath-metabo
-  status: hold
-  license_tier: open
-  wave: community-2026-06
-  resource_type: database-knowledge-base
-  source_issue: 15
-  access:
-    type: open-access
-    license: cc-by-4.0
-    is_oa: true
-    provenance: preprint   # bioRxiv; update to the canonical DOI once peer-reviewed
-    verified_via: biorxiv_api_license   # api.biorxiv.org reported license=cc_by
-    verified_on: '2026-07-10'
-    code_license: BSD-3-Clause   # saezlab/omnipath-metabo LICENSE
-  triage:
-    proposer: lfnothias
-    rationale: >-
-      A metabolome-oriented extension of the OmniPath knowledge base (Saez-Rodriguez
-      lab) linking chemical structures to interactions and mechanisms. Useful for
-      grounding agent tasks that connect annotated metabolites to biological context.
-    decision: accept
-    notes: >-
-      The preprint's licence was read from the bioRxiv API (cc_by), NOT inferred from
-      OPEN_ACCESS_POLICY.md's blanket "preprints are always CC-BY" rule — bioRxiv lets
-      authors choose CC-BY-NC-ND or no-reuse, so that rule can admit non-reusable text.
-      Repository is BSD-3-Clause. Re-point the entry at the peer-reviewed DOI on
-      publication, keeping this preprint as source_history.
+# OmniPath Metabo (issue 15 of the registry) was moved on 2027-01-02 to asb-skills-multi-omics,
+# collections/multi-omics/proposals/wave-2026-06-community.yaml, by maintainer decision.
 
 - name: Workflow4Metabolomics
   doi: 10.1093/bioinformatics/btu813
